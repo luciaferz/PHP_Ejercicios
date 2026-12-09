@@ -10,8 +10,9 @@
     <div class="container">
         <img src="../logo.png"  class="logo-img">
         <h2>ERROR AL RESERVA TU CLASE</h2>
-        <?php echo $mensaje; ?>
-    <!-- COMPLETAR INDICAR MENSAJE DE ERROR -->
-      .....
+        <p><?= htmlspecialchars($mensajeError) ?></p>
+        <a href="../index.html">
+            <button value="Volver">Volver</button>
+        </a> 
 </body>
 </html>

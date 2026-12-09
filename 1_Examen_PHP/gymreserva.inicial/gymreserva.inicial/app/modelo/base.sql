@@ -1,35 +1,31 @@
-CREATE DATABASE IF NOT EXISTS streamjava CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE streamjava;
-
--- Tabla de Usuarios (Socios de la plataforma)
-CREATE TABLE Usuario (
-    id_usuario INT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    tipo_plan VARCHAR(20) NOT NULL, -- 'PLAN_BASICO' o 'PLAN_PREMIUM'
-    reproduccion_socio INT DEFAULT 0 -- Campo renombrado
+CREATE TABLE Socio (
+codigo_socio INT PRIMARY KEY,
+nombre VARCHAR(100) NOT NULL,
+contador_asistencias INT DEFAULT 0,
+bloqueado INT DEFAULT 0
 );
 
--- Tabla de Contenido (Películas/Series)
-CREATE TABLE Contenido (
-    id_contenido INT PRIMARY KEY,
-    titulo VARCHAR(150) NOT NULL,
-    categoria VARCHAR(50) NOT NULL, -- 'Película' o 'Serie'
-    reproduccion_contenido INT DEFAULT 0 -- Nueva columna añadida
+CREATE TABLE Clase (
+codigo_clase INT PRIMARY KEY,
+actividad VARCHAR(100) NOT NULL, -- Ej: 'Yoga', 'Spinning', 'Crossfit'
+instalacion VARCHAR(100) NOT NULL, -- Sala o zona del gimnasio
+precio_sesion DECIMAL(10,2) NOT NULL,
+plazas_libres INT NOT NULL CHECK (plazas_libres >= 0)
 );
 
--- --- DATOS DE PRUEBA AMPLIADOS ---
+INSERT INTO Socio (codigo_socio, nombre, contador_asistencias, bloqueado)
+VALUES
+(11, 'Lucas Silva', 6,0),
+(22, 'Elena Martínez', 12,0),
+(33, 'Marcos Jover', 4,0),
+(55, 'Casino Cansino', 124,1);
 
-INSERT INTO Usuario (id_usuario, nombre, tipo_plan, reproduccion_socio) VALUES
-(101, 'Carlos Mendoza', 'PLAN_BASICO', 12),  -- Probará error si pide 4K
-(102, 'Ana Gómez', 'PLAN_PREMIUM', 45),     -- Podrá ver cualquier calidad
-(103, 'Laura Torres', 'PLAN_BASICO', 0),     -- Usuario nuevo básico
-(104, 'Marcos Pérez', 'PLAN_PREMIUM', 112);  -- Usuario premium muy activo
-
-INSERT INTO Contenido (id_contenido, titulo, categoria, reproduccion_contenido) VALUES
-(5001, 'Stranger Things', 'Serie', 1250),
-(5002, 'Inception', 'Película', 840),
-(5003, 'The Mandalorian', 'Serie', 2100),
-(5004, 'Breaking Bad', 'Serie', 5430),
-(5005, 'Interstellar', 'Película', 1650),
-(5006, 'The Crown', 'Serie', 920),
-(5007, 'Spider-Man: No Way Home', 'Película', 3110);
+INSERT INTO Clase (codigo_clase, actividad, instalacion, precio_sesion,
+plazas_libres) VALUES
+(101, 'Spinning', 'Sala A - Ciclismo', 12.00, 15),
+(102, 'Yoga', 'Sala Zen', 18.50, 2),
+(103, 'Crossfit', 'Box Exterior', 22.00, 0),
+(104, 'Aerobic', 'Sala B - Multiusos', 10.00, 8),
+(105, 'Zumba', 'Sala Fitness 1', 15.00, 5),
+(106, 'Crossfit', 'Box Central', 25.00, 3),
+(107, 'Chi Kung', 'Sala Zen', 14.00, 0);

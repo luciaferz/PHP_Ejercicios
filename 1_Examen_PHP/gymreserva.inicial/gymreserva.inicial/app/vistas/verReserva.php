@@ -12,8 +12,8 @@
         <h2>ACTIVIDAD RESERVADA </h2>
     
     <!-- COMPLETAR  DATOS DE LA RESERVA -->
-    Muchas gracias FULANITO <BR>
-    Se ha reservador su clase SIESTA <br>
-    En la sala MI SOFÁ <br>
+    Muchas gracias <?= $socio->nombre ?> <br>
+    Se ha reservado su clase <?= $clase->actividad ?><br>
+    En la sala <?= $clase->instalacion ?> <br>
 </body>
 </html>

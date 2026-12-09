@@ -20,7 +20,7 @@ class AccesoDatos {
         
         try {
             $dsn = "mysql:host=localhost;dbname=gestionfitness;charset=utf8";
-            $this->dbh = new PDO($dsn, "root", "root");
+            $this->dbh = new PDO($dsn, "root", "");
             $this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e){
             echo "Error de conexión ".$e->getMessage();
